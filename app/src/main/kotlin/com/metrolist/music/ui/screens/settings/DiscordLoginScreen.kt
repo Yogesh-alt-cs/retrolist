@@ -16,6 +16,13 @@ import android.webkit.WebViewClient
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.dp
+import com.metrolist.music.Branding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -116,7 +123,16 @@ fun DiscordLoginScreen(navController: NavController) {
     )
 
     TopAppBar(
-        title = { Text(stringResource(R.string.action_login)) },
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Image(
+                    painter = painterResource(Branding.LOGO_RES),
+                    contentDescription = null,
+                    modifier = Modifier.size(32.dp).padding(end = 8.dp)
+                )
+                Text(Branding.APP_NAME + " - " + stringResource(R.string.action_login))
+            }
+        },
         navigationIcon = {
             IconButton(
                 onClick = navController::navigateUp,

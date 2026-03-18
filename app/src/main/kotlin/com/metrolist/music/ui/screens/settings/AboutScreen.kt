@@ -99,22 +99,16 @@ private data class CommunityLink(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 private val leadDeveloper = Contributor(
-    name = "Mo Agamy",
+    name = "Yogesh GR",
     roleRes = R.string.credits_lead_developer,
-    githubHandle = "mostafaalagamy",
+    githubHandle = "YogeshGR",
     polygon = MaterialShapes.Cookie9Sided,
-    favoriteSongVideoId = "Mh2JWGWvy_Y"
-)
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-private val collaborators = listOf(
-    Contributor(name = "Adriel O'Connel", roleRes = R.string.credits_collaborator, githubHandle = "adrielGGmotion", polygon = MaterialShapes.Cookie4Sided, favoriteSongVideoId = "m2zUrruKjDQ"),
-    Contributor(name = "Nyx", roleRes = R.string.credits_collaborator, githubHandle = "nyxiereal", polygon = MaterialShapes.Cookie12Sided, favoriteSongVideoId = "zselaN6zPXw"), // More mass for face
+    favoriteSongVideoId = null
 )
 
 private val communityLinks = listOf(
-    CommunityLink(R.string.credits_discord, R.drawable.discord, "https://discord.gg/rJwDxXsf8c"),
-    CommunityLink(R.string.credits_telegram, R.drawable.telegram, "https://t.me/metrolistapp"),
+    CommunityLink(R.string.credits_discord, R.drawable.discord, "https://discord.gg/E33Kgc3p"),
+    CommunityLink(R.string.credits_telegram, R.drawable.telegram, "https://t.me/+fWMBsxfJnt9kMjBl"),
     CommunityLink(R.string.credits_view_repo, R.drawable.github, "https://github.com/MetrolistGroup/Metrolist"),
     CommunityLink(R.string.credits_license_name, R.drawable.info, "https://github.com/MetrolistGroup/Metrolist/blob/main/LICENSE")
 )
@@ -426,7 +420,7 @@ fun AboutScreen(
     
             Spacer(Modifier.height(32.dp))
     
-            // Segmented buttons (Website, GitHub, Instagram)
+            // Segmented buttons (Website, Instagram)
             Surface(
                 shape = RoundedCornerShape(24.dp),
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -439,16 +433,7 @@ fun AboutScreen(
                         label = stringResource(R.string.credits_website),
                         iconRes = R.drawable.language,
                         iconSize = 24.dp,
-                        onClick = { uriHandler.openUri("https://metrolist.meowery.eu") }
-                    )
-                    
-                    Box(modifier = Modifier.width(1.dp).height(72.dp).background(MaterialTheme.colorScheme.outlineVariant.copy(alpha=0.5f)))
-                    
-                    SegmentedActionButton(
-                        label = stringResource(R.string.credits_github),
-                        iconRes = R.drawable.github,
-                        iconSize = 24.dp,
-                        onClick = { uriHandler.openUri("https://github.com/mostafaalagamy") }
+                        onClick = { uriHandler.openUri("https://deltonweb2.vercel.app/") }
                     )
                     
                     Box(modifier = Modifier.width(1.dp).height(72.dp).background(MaterialTheme.colorScheme.outlineVariant.copy(alpha=0.5f)))
@@ -457,19 +442,10 @@ fun AboutScreen(
                         label = stringResource(R.string.credits_instagram),
                         iconRes = R.drawable.instagram,
                         iconSize = 20.dp,
-                        onClick = { uriHandler.openUri("https://www.instagram.com/mostafaalagamy") }
+                        onClick = { uriHandler.openUri("https://www.instagram.com/imtysonjvke/") }
                     )
                 }
             }
-    
-            Spacer(Modifier.height(16.dp))
-    
-            ActionCard(
-                title = stringResource(R.string.like_what_i_do),
-                subtitle = stringResource(R.string.buy_mo_a_coffee),
-                iconRes = R.drawable.buymeacoffee,
-                onClick = { uriHandler.openUri("https://buymeacoffee.com/mostafaalagamy") }
-            )
     
             Spacer(Modifier.height(48.dp))
     
@@ -482,55 +458,14 @@ fun AboutScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 24.dp)
             ) {
-                Column(modifier = Modifier.padding(vertical = 8.dp)) {
-                    collaborators.forEachIndexed { index, contributor ->
-                        var clickCount by remember(contributor.name) { mutableIntStateOf(0) }
-                        ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = contributor.name,
-                                    fontWeight = FontWeight.SemiBold
-                                )
-                            },
-                            supportingContent = { Text(stringResource(contributor.roleRes)) },
-                            leadingContent = {
-                                    ContributorAvatar(
-                                        avatarUrl = contributor.avatarUrl,
-                                        sizeDp = 56,
-                                        shape = contributor.polygon?.toShape() ?: CircleShape,
-                                        contentDescription = contributor.name,
-                                        onClick = {
-                                        handleEasterEggClick(
-                                            clickCount = clickCount,
-                                            favoriteSongVideoId = contributor.favoriteSongVideoId,
-                                            coroutineScope = coroutineScope,
-                                            snackbarHostState = localSnackbarHostState,
-                                            playerConnection = playerConnection,
-                                            wannaPlayStr = wannaPlayStr,
-                                            yeahStr = yeahStr,
-                                            onCountUpdate = { clickCount = it }
-                                        )
-                                    }
-                                )
-                            },
-                            trailingContent = {
-                                Icon(
-                                    painter = painterResource(R.drawable.github),
-                                    contentDescription = stringResource(R.string.credits_github),
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clickable { uriHandler.openUri(contributor.githubUrl) }
-                        )
-                        
-                        if (index < collaborators.lastIndex) {
-                            HorizontalDivider(
-                                modifier = Modifier.padding(horizontal = 20.dp),
-                                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
-                            )
-                        }
-                    }
+                Box(modifier = Modifier.padding(vertical = 32.dp), contentAlignment = Alignment.Center) {
+                    Text(
+                        text = "Revealed soon",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center
+                    )
                 }
             }
     
@@ -566,15 +501,6 @@ fun AboutScreen(
                     }
                 }
             }
-    
-            Spacer(Modifier.height(32.dp))
-            
-            Text(
-                text = stringResource(R.string.stands_with_palestine),
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
             
             Spacer(Modifier.height(40.dp))
         }
