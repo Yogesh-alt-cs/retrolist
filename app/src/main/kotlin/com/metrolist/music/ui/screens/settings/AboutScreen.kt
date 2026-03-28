@@ -52,9 +52,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
@@ -64,6 +63,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.foundation.Image
 import androidx.graphics.shapes.RoundedPolygon
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
@@ -109,7 +109,6 @@ private val leadDeveloper = Contributor(
 private val communityLinks = listOf(
     CommunityLink(R.string.credits_discord, R.drawable.discord, "https://discord.gg/E33Kgc3p"),
     CommunityLink(R.string.credits_telegram, R.drawable.telegram, "https://t.me/+fWMBsxfJnt9kMjBl"),
-    CommunityLink(R.string.credits_view_repo, R.drawable.github, "https://github.com/MetrolistGroup/Metrolist"),
     CommunityLink(R.string.credits_license_name, R.drawable.info, "https://github.com/MetrolistGroup/Metrolist/blob/main/LICENSE")
 )
 
@@ -165,7 +164,7 @@ private fun ContributorAvatar(
     contentDescription: String? = null,
     onClick: (() -> Unit)? = null
 ) {
-    val fallback = painterResource(R.drawable.small_icon)
+    val fallback = painterResource(R.drawable.retrolist_logo)
     Surface(
         onClick = onClick ?: {},
         enabled = onClick != null,
@@ -246,11 +245,10 @@ private fun ActionCard(
                 modifier = Modifier.size(48.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    androidx.compose.foundation.Image(
+                    Icon(
                         painter = painterResource(iconRes),
                         contentDescription = null,
-                        colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onPrimaryContainer),
-                        contentScale = ContentScale.Fit,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -327,26 +325,22 @@ fun AboutScreen(
                             .background(MaterialTheme.colorScheme.primaryContainer),
                         contentAlignment = Alignment.Center
                     ) {
-                        androidx.compose.foundation.Image(
-                            painter = painterResource(R.drawable.small_icon),
-                            contentDescription = stringResource(R.string.metrolist),
-                            colorFilter = ColorFilter.tint(
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                blendMode = BlendMode.SrcIn,
-                            ),
-                            modifier = Modifier.size(40.dp)
-                        )
-                    }
-            
-                    Spacer(Modifier.height(16.dp))
-            
-                    Text(
-                        text = stringResource(R.string.metrolist),
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Black,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        letterSpacing = MaterialTheme.typography.headlineMedium.letterSpacing
+                    Image(
+                        painter = painterResource(R.drawable.retrolist_logo),
+                        contentDescription = stringResource(R.string.app_name),
+                        modifier = Modifier.size(40.dp)
                     )
+                }
+        
+                Spacer(Modifier.height(16.dp))
+        
+                Text(
+                    text = stringResource(R.string.app_name),
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Black,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    letterSpacing = MaterialTheme.typography.headlineMedium.letterSpacing
+                )
             
                     Spacer(Modifier.height(8.dp))
             

@@ -891,7 +891,7 @@ fun BottomSheetPlayer(
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Icon(
-                                        painter = painterResource(R.drawable.small_icon),
+                                        painter = painterResource(R.drawable.retrolist_logo),
                                         contentDescription = null,
                                         modifier =
                                             Modifier

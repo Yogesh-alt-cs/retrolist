@@ -270,12 +270,12 @@ object LyricsTranslationHelper {
                     // Validate inputs
                     val effectiveApiKey = if (provider == "DeepL") deeplApiKey else apiKey
                     if (effectiveApiKey.isBlank()) {
-                        _status.value = TranslationStatus.Error(context.getString(com.metrolist.music.R.string.ai_error_api_key_required))
+                        _status.value = TranslationStatus.Idle
                         return@launch
                     }
 
                     if (lyrics.isEmpty()) {
-                        _status.value = TranslationStatus.Error(context.getString(com.metrolist.music.R.string.ai_error_no_lyrics))
+                        _status.value = TranslationStatus.Idle
                         return@launch
                     }
 
@@ -286,7 +286,7 @@ object LyricsTranslationHelper {
                         }
 
                     if (nonEmptyEntries.isEmpty()) {
-                        _status.value = TranslationStatus.Error(context.getString(com.metrolist.music.R.string.ai_error_lyrics_empty))
+                        _status.value = TranslationStatus.Idle
                         return@launch
                     }
 
@@ -337,7 +337,7 @@ object LyricsTranslationHelper {
 
                     // Validate language for all modes
                     if (targetLanguage.isBlank()) {
-                        _status.value = TranslationStatus.Error(context.getString(com.metrolist.music.R.string.ai_error_language_required))
+                        _status.value = TranslationStatus.Idle
                         return@launch
                     }
 
@@ -507,8 +507,7 @@ object LyricsTranslationHelper {
                                 }
 
                                 else -> {
-                                    _status.value =
-                                        TranslationStatus.Error(context.getString(com.metrolist.music.R.string.ai_error_unexpected))
+                                    _status.value = TranslationStatus.Idle
                                 }
                             }
 
@@ -525,13 +524,15 @@ object LyricsTranslationHelper {
                             val errorMessage = error.message ?: context.getString(com.metrolist.music.R.string.ai_error_unknown)
 
                             // Show error in UI
-                            _status.value = TranslationStatus.Error(errorMessage)
+                            // Fail silently as per requirements
+                            _status.value = TranslationStatus.Idle
                         }
                 } catch (e: Exception) {
                     // Ignore cancellation exceptions or if composition is no longer active
                     if (e !is kotlinx.coroutines.CancellationException && isCompositionActive) {
                         val errorMessage = e.message ?: context.getString(com.metrolist.music.R.string.ai_error_translation_failed)
-                        _status.value = TranslationStatus.Error(errorMessage)
+                        // Fail silently as per requirements
+                        _status.value = TranslationStatus.Idle
                     }
                 }
             }
